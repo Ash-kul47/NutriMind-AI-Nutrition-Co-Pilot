@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NutriMind MVP - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="dashboard-page">
+  <nav>
+    <h2>NutriMind AI</h2>
+    <div>
+      <span id="user-info" style="margin-right: 15px; font-weight: 500;"></span>
+      <button id="logout-btn" style="padding: 0.5rem 1rem;">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Left Column -->
+    <div class="column">
+      
+      <!-- Health Score Card -->
+      <div class="card">
+        <h3>Live Health Score</h3>
+        <div class="score-display">
+          <h1 id="health-score-val">--</h1>
+        </div>
+        <div id="health-breakdown" class="text-sm text-center text-muted">Awaiting data... Log a meal to see breakdown</div>
+      </div>
+
+      <!-- Food Logging Card -->
+      <div class="card">
+        <h3>Log a Meal</h3>
+        <form id="log-form">
+          <input type="text" id="foodName" required placeholder="E.g., Chicken Salad">
+          
+          <div style="flex-direction: row; gap: 10px; align-items: center;">
+            <select id="foodType" required style="flex: 1;">
+              <option value="healthy">Healthy</option>
+              <option value="neutral">Neutral</option>
+              <option value="junk">Junk Food</option>
+            </select>
+            
+            <select id="mealType" required style="flex: 1;">
+              <option value="breakfast">Breakfast</option>
+              <option value="lunch">Lunch</option>
+              <option value="snack">Snack</option>
+              <option value="dinner">Dinner</option>
+            </select>
+          </div>
+
+          <button type="submit" id="log-btn">Log & Analyze</button>
+        </form>
+      </div>
+      
+    </div>
+
+    <!-- Right Column -->
+    <div class="column">
+      
+      <!-- Real Time Interventions -->
+      <div class="card">
+        <h3>Real-Time Interventions</h3>
+        <p class="text-sm text-muted mb">Habit alerts and nudges will appear here.</p>
+        <div id="notifications-box">
+          <p class="text-muted text-sm">Everything looking good. No interventions fired.</p>
+        </div>
+      </div>
+
+      <!-- History -->
+      <div class="card">
+        <h3>Recent Meals</h3>
+        <div id="history-box"></div>
+      </div>
+      
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
